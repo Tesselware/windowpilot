@@ -1,0 +1,11 @@
+A:\20ads\06-windowpilot\src\WindowPilot.Core\bin\Release\net8.0\WindowPilot.Core.deps.json
+A:\20ads\06-windowpilot\src\WindowPilot.Core\bin\Release\net8.0\WindowPilot.Core.dll
+A:\20ads\06-windowpilot\src\WindowPilot.Core\bin\Release\net8.0\WindowPilot.Core.pdb
+A:\20ads\06-windowpilot\src\WindowPilot.Core\obj\Release\net8.0\WindowPilot.Core.GeneratedMSBuildEditorConfig.editorconfig
+A:\20ads\06-windowpilot\src\WindowPilot.Core\obj\Release\net8.0\WindowPilot.Core.AssemblyInfoInputs.cache
+A:\20ads\06-windowpilot\src\WindowPilot.Core\obj\Release\net8.0\WindowPilot.Core.AssemblyInfo.cs
+A:\20ads\06-windowpilot\src\WindowPilot.Core\obj\Release\net8.0\WindowPilot.Core.csproj.CoreCompileInputs.cache
+A:\20ads\06-windowpilot\src\WindowPilot.Core\obj\Release\net8.0\WindowPilot.Core.dll
+A:\20ads\06-windowpilot\src\WindowPilot.Core\obj\Release\net8.0\refint\WindowPilot.Core.dll
+A:\20ads\06-windowpilot\src\WindowPilot.Core\obj\Release\net8.0\WindowPilot.Core.pdb
+A:\20ads\06-windowpilot\src\WindowPilot.Core\obj\Release\net8.0\ref\WindowPilot.Core.dll

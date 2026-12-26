@@ -1,0 +1,27 @@
+name: build-windowpilot
+
+on:
+  push:
+    paths:
+      - "06-windowpilot/**"
+  pull_request:
+    paths:
+      - "06-windowpilot/**"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: 06-windowpilot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Restore
+        run: dotnet restore WindowPilot.sln
+      - name: Build
+        run: dotnet build WindowPilot.sln --configuration Release --no-restore
+      - name: Test
+        run: dotnet test WindowPilot.sln --configuration Release --no-build

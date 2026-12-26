@@ -1,0 +1,21 @@
+{
+  "brand": "Tesselware Labs",
+  "product": "06-windowpilot",
+  "version": "0.1.0",
+  "platform": "win-x64",
+  "artifacts": [
+    {
+      "kind": "portable-zip",
+      "path": "release\\WindowPilot-0.1.0-win-x64-portable.zip",
+      "sha256": "8F6C57E6D28B85A96473E2746EA9D36167BA084CC618A5BCA776F47211280E20",
+      "bytes": 72228594
+    },
+    {
+      "kind": "installer-exe",
+      "path": "release\\installer\\WindowPilot-0.1.0-setup.exe",
+      "sha256": "6B0C2C4E1E2DBF974DFC3910B9D6480081C70BE395E3F748B603A888747200CE",
+      "bytes": 51106365
+    }
+  ],
+  "generatedAt": "2026-12-26T04:08:57.5052456Z"
+}

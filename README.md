@@ -1,0 +1,85 @@
+# WindowPilot
+
+WindowPilot — локальный менеджер раскладки окон и мониторов для Windows 11 от Tesselware Labs.
+
+Версия релиза `0.1.0` работает в режиме только чтения. Она показывает мониторы и видимые окна, а по явной команде сохраняет JSON-снимок в профиль пользователя. Окна не перемещаются и приложения не запускаются.
+
+## Требования
+
+- Windows 11 x64
+- .NET 8 Desktop Runtime для framework-dependent сборки
+- self-contained portable ZIP уже содержит .NET runtime
+- права администратора не нужны
+
+## Запуск из исходников
+
+```powershell
+dotnet restore WindowPilot.sln
+dotnet build WindowPilot.sln --configuration Release
+dotnet run --project src/WindowPilot.App/WindowPilot.App.csproj --configuration Release
+```
+
+## Тесты
+
+```powershell
+dotnet test WindowPilot.sln --configuration Release
+```
+
+## Релизная упаковка
+
+```powershell
+.\scripts\publish.ps1 -Configuration Release -Runtime win-x64 -SelfContained
+.\scripts\package.ps1 -Configuration Release -Runtime win-x64 -SelfContained
+.\scripts\build-installer.ps1 -Configuration Release -Runtime win-x64 -SelfContained
+```
+
+Portable ZIP появится в `release\WindowPilot-0.1.0-win-x64-portable.zip`. Скрипт установщика использует `installer\WindowPilot.iss` и собирает Inno Setup installer только если `ISCC.exe` найден.
+
+## Данные и приватность
+
+Локальные данные приложения находятся в `%LocalAppData%\Tesselware\WindowPilot`. MVP не делает сетевых запросов и не отправляет телеметрию.
+
+- `PRIVACY.md` описывает читаемые и сохраняемые данные.
+- `LICENSE` содержит MIT License.
+- `installer\README.md` описывает установку и удаление.
+- `release\README.md` описывает артефакты.
+
+## Структура
+
+```text
+src/
+  WindowPilot.Core/             модели и интерфейсы
+  WindowPilot.Infrastructure/   Windows API и локальный JSON store
+  WindowPilot.App/              WPF shell и Fluent-подобный UI
+tests/
+  WindowPilot.Core.Tests/       MSTest проверки доменных моделей
+docs/
+  architecture.md
+  ux-ui.md
+  threat-model.md
+scripts/
+  publish.ps1
+  package.ps1
+  build-installer.ps1
+installer/
+  WindowPilot.iss
+roadmap.md
+```
+
+## Документы
+
+- `docs/architecture.md` описывает слои, Windows API, модель данных и фактический WPF fallback.
+- `docs/ux-ui.md` описывает Fluent UI, экраны, темы, состояния и клавиатурную навигацию.
+- `docs/threat-model.md` фиксирует активы, угрозы и безопасные границы MVP.
+- `docs/visual-qa.md` фиксирует реальные визуальные проверки и ограничения масштабирования.
+- `PRIVACY.md` фиксирует локальную обработку данных.
+- `roadmap.md` содержит следующий план реализации.
+
+## Ограничения 0.1.0
+
+- восстановление окон отсутствует
+- приложения автоматически не запускаются
+- нет фонового агента и горячих клавиш
+- нет сетевой синхронизации
+- executable и installer не подписаны
+- CI workflow подготовлен, но запуск GitHub Actions в этой среде не выполнялся

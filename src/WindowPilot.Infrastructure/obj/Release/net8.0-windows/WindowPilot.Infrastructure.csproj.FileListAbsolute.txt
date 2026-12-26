@@ -1,0 +1,15 @@
+A:\20ads\06-windowpilot\src\WindowPilot.Infrastructure\bin\Release\net8.0-windows\WindowPilot.Infrastructure.deps.json
+A:\20ads\06-windowpilot\src\WindowPilot.Infrastructure\bin\Release\net8.0-windows\WindowPilot.Infrastructure.dll
+A:\20ads\06-windowpilot\src\WindowPilot.Infrastructure\bin\Release\net8.0-windows\WindowPilot.Infrastructure.pdb
+A:\20ads\06-windowpilot\src\WindowPilot.Infrastructure\bin\Release\net8.0-windows\WindowPilot.Core.dll
+A:\20ads\06-windowpilot\src\WindowPilot.Infrastructure\bin\Release\net8.0-windows\WindowPilot.Core.pdb
+A:\20ads\06-windowpilot\src\WindowPilot.Infrastructure\obj\Release\net8.0-windows\WindowPilot.Infrastructure.csproj.AssemblyReference.cache
+A:\20ads\06-windowpilot\src\WindowPilot.Infrastructure\obj\Release\net8.0-windows\WindowPilot.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+A:\20ads\06-windowpilot\src\WindowPilot.Infrastructure\obj\Release\net8.0-windows\WindowPilot.Infrastructure.AssemblyInfoInputs.cache
+A:\20ads\06-windowpilot\src\WindowPilot.Infrastructure\obj\Release\net8.0-windows\WindowPilot.Infrastructure.AssemblyInfo.cs
+A:\20ads\06-windowpilot\src\WindowPilot.Infrastructure\obj\Release\net8.0-windows\WindowPilot.Infrastructure.csproj.CoreCompileInputs.cache
+A:\20ads\06-windowpilot\src\WindowPilot.Infrastructure\obj\Release\net8.0-windows\WindowPi.E5D15785.Up2Date
+A:\20ads\06-windowpilot\src\WindowPilot.Infrastructure\obj\Release\net8.0-windows\WindowPilot.Infrastructure.dll
+A:\20ads\06-windowpilot\src\WindowPilot.Infrastructure\obj\Release\net8.0-windows\refint\WindowPilot.Infrastructure.dll
+A:\20ads\06-windowpilot\src\WindowPilot.Infrastructure\obj\Release\net8.0-windows\WindowPilot.Infrastructure.pdb
+A:\20ads\06-windowpilot\src\WindowPilot.Infrastructure\obj\Release\net8.0-windows\ref\WindowPilot.Infrastructure.dll
