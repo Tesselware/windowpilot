@@ -1,4 +1,6 @@
 # WindowPilot
+[Product page](https://tesselware.github.io/site/apps/windowpilot/) · [Latest release](https://github.com/Tesselware/windowpilot/releases/latest) · [Actions](https://github.com/Tesselware/windowpilot/actions)
+
 
 WindowPilot — локальный менеджер раскладки окон и мониторов для Windows 11 от Tesselware Labs.
 
@@ -83,3 +85,4 @@ roadmap.md
 - нет сетевой синхронизации
 - executable и installer не подписаны
 - CI workflow подготовлен, но запуск GitHub Actions в этой среде не выполнялся
+
