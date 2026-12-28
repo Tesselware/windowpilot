@@ -169,3 +169,4 @@ A:\20ads\06-windowpilot\tests\WindowPilot.Core.Tests\bin\Debug\net8.0\zh-Hans\Mi
 A:\20ads\06-windowpilot\tests\WindowPilot.Core.Tests\bin\Debug\net8.0\zh-Hant\Microsoft.VisualStudio.TestPlatform.TestFramework.resources.dll
 A:\20ads\06-windowpilot\tests\WindowPilot.Core.Tests\bin\Debug\net8.0\Microsoft.VisualStudio.TestPlatform.TestFramework.Extensions.dll
 A:\20ads\06-windowpilot\tests\WindowPilot.Core.Tests\bin\Debug\net8.0\Microsoft.VisualStudio.TestPlatform.TestFramework.Extensions.xml
+A:\20ads\06-windowpilot\tests\WindowPilot.Core.Tests\obj\Debug\net8.0\WindowPilot.Core.Tests.sourcelink.json

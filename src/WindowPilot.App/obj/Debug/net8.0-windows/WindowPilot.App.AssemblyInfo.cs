@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WindowPilot")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("0.1.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("0.1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("0.1.0+b3f8654cee45c2960ba71a02472c0819f587ffa2")]
 [assembly: System.Reflection.AssemblyProductAttribute("WindowPilot")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WindowPilot")]
 [assembly: System.Reflection.AssemblyVersionAttribute("0.1.0.0")]

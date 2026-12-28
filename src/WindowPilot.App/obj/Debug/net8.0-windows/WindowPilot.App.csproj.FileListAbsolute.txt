@@ -26,3 +26,4 @@ A:\20ads\06-windowpilot\src\WindowPilot.App\obj\Debug\net8.0-windows\refint\Wind
 A:\20ads\06-windowpilot\src\WindowPilot.App\obj\Debug\net8.0-windows\WindowPilot.pdb
 A:\20ads\06-windowpilot\src\WindowPilot.App\obj\Debug\net8.0-windows\WindowPilot.App.genruntimeconfig.cache
 A:\20ads\06-windowpilot\src\WindowPilot.App\obj\Debug\net8.0-windows\ref\WindowPilot.dll
+A:\20ads\06-windowpilot\src\WindowPilot.App\obj\Debug\net8.0-windows\WindowPilot.App.sourcelink.json

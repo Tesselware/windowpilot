@@ -12,6 +12,7 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
 {
     private readonly IWorkspaceSnapshotService _snapshotService;
     private readonly ILocalStateStore _stateStore;
+    private readonly IWorkspaceActionService _actionService;
     private bool _isLoading;
     private bool _isDarkTheme = true;
     private string _currentPage = "Обзор";
@@ -23,10 +24,11 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
     private WorkspaceSnapshot? _snapshot;
     private NavItem? _selectedNavigationItem;
 
-    public MainWindowViewModel(IWorkspaceSnapshotService snapshotService, ILocalStateStore stateStore)
+    public MainWindowViewModel(IWorkspaceSnapshotService snapshotService, ILocalStateStore stateStore, IWorkspaceActionService actionService)
     {
         _snapshotService = snapshotService;
         _stateStore = stateStore;
+        _actionService = actionService;
 
         NavigationItems = new ObservableCollection<NavItem>
         {
@@ -42,6 +44,7 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
         Windows = new ObservableCollection<WindowDescriptor>();
         RefreshCommand = new AsyncRelayCommand(RefreshAsync, () => !IsLoading);
         SaveSnapshotCommand = new AsyncRelayCommand(SaveSnapshotAsync, () => !IsLoading && _snapshot is not null);
+        RestoreSnapshotCommand = new AsyncRelayCommand(RestoreSnapshotAsync, () => !IsLoading && _snapshot is not null);
         ToggleThemeCommand = new AsyncRelayCommand(ToggleThemeAsync);
         NavigateCommand = new RelayCommand<string>(Navigate);
     }
@@ -53,6 +56,7 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
     public ObservableCollection<WindowDescriptor> Windows { get; }
     public ICommand RefreshCommand { get; }
     public ICommand SaveSnapshotCommand { get; }
+    public ICommand RestoreSnapshotCommand { get; }
     public ICommand ToggleThemeCommand { get; }
     public ICommand NavigateCommand { get; }
 
@@ -237,6 +241,28 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
             ErrorMessage = $"Не удалось сохранить снимок. {exception.Message}";
             StatusText = "Ошибка записи";
             StatusDetail = "Данные рабочего стола не изменены";
+        }
+    }
+
+    public async Task RestoreSnapshotAsync()
+    {
+        if (_snapshot is null) return;
+        try
+        {
+            StatusText = "Восстановление";
+            StatusDetail = "Перемещаю найденные окна без запуска новых процессов";
+            var result = await _actionService.RestoreAsync(_snapshot);
+            StatusText = "Готово";
+            StatusDetail = $"Восстановлено {result.Restored} из {result.Matched} найденных окон";
+            if (result.Warnings.Count > 0)
+            {
+                ErrorMessage = string.Join(Environment.NewLine, result.Warnings.Take(6));
+            }
+        }
+        catch (Exception exception)
+        {
+            ErrorMessage = $"Не удалось восстановить раскладку. {exception.Message}";
+            StatusText = "Ошибка восстановления";
         }
     }
 

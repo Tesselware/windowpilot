@@ -17,7 +17,8 @@ public partial class MainWindow : Window
         InitializeComponent();
         _viewModel = new MainWindowViewModel(
             new WindowsWorkspaceSnapshotService(),
-            new JsonLocalStateStore());
+            new JsonLocalStateStore(),
+            new WindowsWorkspaceActionService());
         DataContext = _viewModel;
         _viewModel.PropertyChanged += ViewModel_PropertyChanged;
         Loaded += MainWindow_Loaded;

@@ -101,6 +101,7 @@
                         </Border>
                         <Button Content="Обновить" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding RefreshCommand}" Margin="0,0,8,0" />
                         <Button Content="Сохранить снимок" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding SaveSnapshotCommand}" />
+                        <Button Content="Восстановить окна" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding RestoreSnapshotCommand}" Margin="8,0,0,0" />
                     </StackPanel>
                 </Grid>
 
