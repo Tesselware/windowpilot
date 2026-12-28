@@ -5,7 +5,7 @@
   },
   "projects": {
     "A:\\20ads\\06-windowpilot\\src\\WindowPilot.Core\\WindowPilot.Core.csproj": {
-      "version": "1.0.0",
+      "version": "0.2.0",
       "restore": {
         "projectUniqueName": "A:\\20ads\\06-windowpilot\\src\\WindowPilot.Core\\WindowPilot.Core.csproj",
         "projectName": "WindowPilot.Core",
@@ -63,10 +63,15 @@
           },
           "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.405/PortableRuntimeIdentifierGraph.json"
         }
+      },
+      "runtimes": {
+        "win-x64": {
+          "#import": []
+        }
       }
     },
     "A:\\20ads\\06-windowpilot\\src\\WindowPilot.Infrastructure\\WindowPilot.Infrastructure.csproj": {
-      "version": "1.0.0",
+      "version": "0.2.0",
       "restore": {
         "projectUniqueName": "A:\\20ads\\06-windowpilot\\src\\WindowPilot.Infrastructure\\WindowPilot.Infrastructure.csproj",
         "projectName": "WindowPilot.Infrastructure",
@@ -127,6 +132,11 @@
             }
           },
           "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.405/PortableRuntimeIdentifierGraph.json"
+        }
+      },
+      "runtimes": {
+        "win-x64": {
+          "#import": []
         }
       }
     }

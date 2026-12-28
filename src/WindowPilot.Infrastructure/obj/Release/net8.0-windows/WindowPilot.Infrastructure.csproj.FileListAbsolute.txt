@@ -13,3 +13,4 @@ A:\20ads\06-windowpilot\src\WindowPilot.Infrastructure\obj\Release\net8.0-window
 A:\20ads\06-windowpilot\src\WindowPilot.Infrastructure\obj\Release\net8.0-windows\refint\WindowPilot.Infrastructure.dll
 A:\20ads\06-windowpilot\src\WindowPilot.Infrastructure\obj\Release\net8.0-windows\WindowPilot.Infrastructure.pdb
 A:\20ads\06-windowpilot\src\WindowPilot.Infrastructure\obj\Release\net8.0-windows\ref\WindowPilot.Infrastructure.dll
+A:\20ads\06-windowpilot\src\WindowPilot.Infrastructure\obj\Release\net8.0-windows\WindowPilot.Infrastructure.sourcelink.json

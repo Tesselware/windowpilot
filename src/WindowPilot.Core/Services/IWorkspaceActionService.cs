@@ -9,5 +9,6 @@ public sealed record RestoreResult(int Matched, int Restored, int Skipped, IRead
 
 public interface IWorkspaceActionService
 {
+    Task<RestorePreview> PreviewAsync(WorkspaceSnapshot snapshot, CancellationToken cancellationToken = default);
     Task<RestoreResult> RestoreAsync(WorkspaceSnapshot snapshot, CancellationToken cancellationToken = default);
 }

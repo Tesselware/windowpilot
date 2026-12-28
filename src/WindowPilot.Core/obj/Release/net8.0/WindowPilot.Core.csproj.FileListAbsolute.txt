@@ -9,3 +9,4 @@ A:\20ads\06-windowpilot\src\WindowPilot.Core\obj\Release\net8.0\WindowPilot.Core
 A:\20ads\06-windowpilot\src\WindowPilot.Core\obj\Release\net8.0\refint\WindowPilot.Core.dll
 A:\20ads\06-windowpilot\src\WindowPilot.Core\obj\Release\net8.0\WindowPilot.Core.pdb
 A:\20ads\06-windowpilot\src\WindowPilot.Core\obj\Release\net8.0\ref\WindowPilot.Core.dll
+A:\20ads\06-windowpilot\src\WindowPilot.Core\obj\Release\net8.0\WindowPilot.Core.sourcelink.json

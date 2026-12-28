@@ -1,0 +1,57 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0/win-x64",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {},
+    ".NETCoreApp,Version=v8.0/win-x64": {
+      "WindowPilot/0.2.0": {
+        "dependencies": {
+          "WindowPilot.Core": "0.2.0",
+          "WindowPilot.Infrastructure": "0.2.0"
+        },
+        "runtime": {
+          "WindowPilot.dll": {}
+        }
+      },
+      "WindowPilot.Core/0.2.0": {
+        "runtime": {
+          "WindowPilot.Core.dll": {
+            "assemblyVersion": "0.2.0.0",
+            "fileVersion": "0.2.0.0"
+          }
+        }
+      },
+      "WindowPilot.Infrastructure/0.2.0": {
+        "dependencies": {
+          "WindowPilot.Core": "0.2.0"
+        },
+        "runtime": {
+          "WindowPilot.Infrastructure.dll": {
+            "assemblyVersion": "0.2.0.0",
+            "fileVersion": "0.2.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "WindowPilot/0.2.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "WindowPilot.Core/0.2.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "WindowPilot.Infrastructure/0.2.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

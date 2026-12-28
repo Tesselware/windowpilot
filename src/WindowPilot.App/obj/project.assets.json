@@ -2,7 +2,7 @@
   "version": 4,
   "targets": {
     "net8.0-windows": {
-      "WindowPilot.Core/1.0.0": {
+      "WindowPilot.Core/0.2.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v8.0",
         "compile": {
@@ -12,11 +12,36 @@
           "bin/placeholder/WindowPilot.Core.dll": {}
         }
       },
-      "WindowPilot.Infrastructure/1.0.0": {
+      "WindowPilot.Infrastructure/0.2.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v8.0",
         "dependencies": {
-          "WindowPilot.Core": "1.0.0"
+          "WindowPilot.Core": "0.2.0"
+        },
+        "compile": {
+          "bin/placeholder/WindowPilot.Infrastructure.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/WindowPilot.Infrastructure.dll": {}
+        }
+      }
+    },
+    "net8.0-windows/win-x64": {
+      "WindowPilot.Core/0.2.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "compile": {
+          "bin/placeholder/WindowPilot.Core.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/WindowPilot.Core.dll": {}
+        }
+      },
+      "WindowPilot.Infrastructure/0.2.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "WindowPilot.Core": "0.2.0"
         },
         "compile": {
           "bin/placeholder/WindowPilot.Infrastructure.dll": {}
@@ -28,12 +53,12 @@
     }
   },
   "libraries": {
-    "WindowPilot.Core/1.0.0": {
+    "WindowPilot.Core/0.2.0": {
       "type": "project",
       "path": "../WindowPilot.Core/WindowPilot.Core.csproj",
       "msbuildProject": "../WindowPilot.Core/WindowPilot.Core.csproj"
     },
-    "WindowPilot.Infrastructure/1.0.0": {
+    "WindowPilot.Infrastructure/0.2.0": {
       "type": "project",
       "path": "../WindowPilot.Infrastructure/WindowPilot.Infrastructure.csproj",
       "msbuildProject": "../WindowPilot.Infrastructure/WindowPilot.Infrastructure.csproj"
@@ -41,15 +66,15 @@
   },
   "projectFileDependencyGroups": {
     "net8.0-windows": [
-      "WindowPilot.Core >= 1.0.0",
-      "WindowPilot.Infrastructure >= 1.0.0"
+      "WindowPilot.Core >= 0.2.0",
+      "WindowPilot.Infrastructure >= 0.2.0"
     ]
   },
   "packageFolders": {
     "C:\\Users\\su\\.nuget\\packages\\": {}
   },
   "project": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "restore": {
       "projectUniqueName": "A:\\20ads\\06-windowpilot\\src\\WindowPilot.App\\WindowPilot.App.csproj",
       "projectName": "WindowPilot",
@@ -116,6 +141,11 @@
           }
         },
         "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.405/PortableRuntimeIdentifierGraph.json"
+      }
+    },
+    "runtimes": {
+      "win-x64": {
+        "#import": []
       }
     }
   }

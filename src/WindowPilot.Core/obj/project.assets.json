@@ -1,7 +1,8 @@
 {
   "version": 4,
   "targets": {
-    "net8.0": {}
+    "net8.0": {},
+    "net8.0/win-x64": {}
   },
   "libraries": {},
   "projectFileDependencyGroups": {
@@ -11,7 +12,7 @@
     "C:\\Users\\su\\.nuget\\packages\\": {}
   },
   "project": {
-    "version": "1.0.0",
+    "version": "0.2.0",
     "restore": {
       "projectUniqueName": "A:\\20ads\\06-windowpilot\\src\\WindowPilot.Core\\WindowPilot.Core.csproj",
       "projectName": "WindowPilot.Core",
@@ -68,6 +69,11 @@
           }
         },
         "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.405/PortableRuntimeIdentifierGraph.json"
+      }
+    },
+    "runtimes": {
+      "win-x64": {
+        "#import": []
       }
     }
   }
