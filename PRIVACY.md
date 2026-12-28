@@ -14,11 +14,13 @@ When the user selects "Сохранить снимок", WindowPilot writes a JS
 %LocalAppData%\Tesselware\WindowPilot\last-snapshot.json
 ```
 
-The selected theme is stored in `settings.json` in the same folder. Files remain under the current Windows user profile.
+The selected theme, restore confirmation policy and hotkey preference are stored in `settings.json`. Named profiles are stored in `profiles.json`, operation history in `history.json`, and the last ten pre-restore states in the `backups` folder. Files remain under the current Windows user profile.
 
 ## Network and telemetry
 
-The MVP makes no network requests and sends no telemetry. There is no account, cloud sync or analytics service.
+The release makes no network requests and sends no telemetry. There is no account, cloud sync or analytics service.
+
+Profile import and export use files chosen by the user. WindowPilot does not upload those files.
 
 ## Installer removal
 

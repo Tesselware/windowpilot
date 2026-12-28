@@ -306,3 +306,21 @@ WPF выбран как обратимый fallback. Core-модели и Window
 - `src/WindowPilot.Infrastructure` содержит безопасное перечисление мониторов и видимых окон через user32 и локальный JSON store.
 - `src/WindowPilot.App` содержит WPF shell, навигацию, темы и состояния loading/error.
 - `tests/WindowPilot.Core.Tests` содержит автономные проверки без внешнего тестового runner.
+
+## Release 0.2.0 implementation
+
+The WPF MVP now includes `LayoutProfile`, `HistoryEntry`, `RestorePreview` and extended `UserSettings` models. `JsonLocalStateStore` persists profiles, history, latest snapshot and up to ten local restore backups.
+
+The write flow is split into three phases.
+
+1. `PreviewAsync` matches saved windows to currently visible windows and reports matches and skips.
+2. `ApplyRestoreAsync` captures the current state as a backup, clamps target coordinates to the selected monitor work area, calls `SetWindowPos` with `SWP_NOZORDER`, then applies normal, maximized or minimized state.
+3. `UndoRestoreAsync` restores the backup snapshot using the same safe action service.
+
+The action service never starts processes, never changes z-order and never requests elevation. A profile can be applied only to windows already open in the current user session.
+
+The WPF shell registers `Ctrl+Alt+Shift+S` for profile save and `Ctrl+Alt+Shift+R` for restore preview. Registration failures are shown in the error banner. Hotkeys can be disabled in settings.
+
+## Profile maintenance and support
+
+Profiles can be duplicated, deleted after a confirmation prompt, and exchanged as JSON. Import assigns new ids and preserves the captured snapshot. Export is a local file write. The settings page opens the data directory through the shell without changing any files.

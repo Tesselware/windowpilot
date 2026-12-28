@@ -100,8 +100,9 @@
                             </StackPanel>
                         </Border>
                         <Button Content="Обновить" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding RefreshCommand}" Margin="0,0,8,0" />
-                        <Button Content="Сохранить снимок" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding SaveSnapshotCommand}" />
-                        <Button Content="Восстановить окна" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding RestoreSnapshotCommand}" Margin="8,0,0,0" />
+                        <Button Content="Сохранить профиль" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding SaveProfileCommand}" />
+                        <Button Content="Предпросмотр" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding RestoreSnapshotCommand}" Margin="8,0,0,0" />
+                        <Button Content="Отменить" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding UndoRestoreCommand}" Margin="8,0,0,0" Visibility="{Binding CanUndo, Converter={StaticResource BoolVisibility}}" />
                     </StackPanel>
                 </Grid>
 
@@ -112,8 +113,40 @@
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
-                            <Grid Grid.Row="0" Margin="0,0,0,16">
+                            <Border Grid.Row="0" Style="{StaticResource CardStyle}" Margin="0,0,0,16" Visibility="{Binding HasRestorePreview, Converter={StaticResource BoolVisibility}}">
+                                <StackPanel>
+                                    <Grid>
+                                        <StackPanel>
+                                            <TextBlock Text="Предпросмотр восстановления" Style="{StaticResource SectionTitleStyle}" />
+                                            <TextBlock Text="{Binding RestorePreview.Summary}" Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <Button Content="Применить" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding ApplyRestoreCommand}" Margin="0,0,8,0" />
+                                            <Button Content="Отмена" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding CancelRestoreCommand}" />
+                                        </StackPanel>
+                                    </Grid>
+                                    <ItemsControl ItemsSource="{Binding RestorePreview.Items}" Margin="0,14,0,0" MaxHeight="120">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="0,2,0,2">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="12" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="220" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Ellipse Width="7" Height="7" VerticalAlignment="Center" Fill="{DynamicResource SuccessBrush}" Visibility="{Binding IsMatched, Converter={StaticResource BoolVisibility}}" />
+                                                    <Ellipse Width="7" Height="7" VerticalAlignment="Center" Fill="{DynamicResource WarningBrush}" Visibility="{Binding IsMatched, Converter={StaticResource BoolVisibility}, ConverterParameter=invert}" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding TargetTitle}" Style="{StaticResource MutedTextStyle}" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding Reason}" Style="{StaticResource SmallLabelStyle}" TextTrimming="CharacterEllipsis" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                            <Grid Grid.Row="1" Margin="0,0,0,16">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="2*" />
                                     <ColumnDefinition Width="*" />
@@ -183,12 +216,12 @@
                                 </Border>
                             </Grid>
 
-                            <Border Grid.Row="1" Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                            <Border Grid.Row="2" Style="{StaticResource CardStyle}" Margin="0,0,0,16">
                                 <StackPanel>
                                     <Grid>
                                         <StackPanel>
                                             <TextBlock Text="Окна на рабочем столе" Style="{StaticResource SectionTitleStyle}" />
-                                            <TextBlock Text="Только чтение. WindowPilot ничего не перемещает в этом MVP." Style="{StaticResource MutedTextStyle}" Margin="0,3,0,0" />
+                                            <TextBlock Text="Профили применяются после preview. Новые процессы не запускаются." Style="{StaticResource MutedTextStyle}" Margin="0,3,0,0" />
                                         </StackPanel>
                                         <TextBlock Text="{Binding StatusDetail}" Style="{StaticResource MutedTextStyle}" HorizontalAlignment="Right" VerticalAlignment="Top" />
                                     </Grid>
@@ -224,34 +257,68 @@
                                 </StackPanel>
                             </Border>
 
-                            <Border Grid.Row="2" Background="{DynamicResource AccentSoftBrush}" CornerRadius="12" Padding="14">
+                            <Border Grid.Row="3" Background="{DynamicResource AccentSoftBrush}" CornerRadius="12" Padding="14">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Top" Margin="0,0,10,0" />
                                     <StackPanel>
                                         <TextBlock Text="Безопасный режим" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" />
-                                        <TextBlock Text="MVP только читает список мониторов и окон и сохраняет локальный JSON-снимок. Изменение расположения окон пока отключено." Style="{StaticResource MutedTextStyle}" Margin="0,3,0,0" />
+                                        <TextBlock Text="Восстановление меняет положение уже открытых окон. Перед применением создаётся backup, доступна отмена." Style="{StaticResource MutedTextStyle}" Margin="0,3,0,0" />
                                     </StackPanel>
                                 </StackPanel>
                             </Border>
                         </Grid>
 
                         <Grid Visibility="{Binding CurrentPage, Converter={StaticResource PageVisibility}, ConverterParameter=Раскладки}">
-                            <Border Style="{StaticResource CardStyle}">
-                                <StackPanel>
-                                    <TextBlock Text="Локальные раскладки" Style="{StaticResource SectionTitleStyle}" />
-                                    <TextBlock Text="Снимок текущей конфигурации сохраняется в папке приложения и не отправляется в сеть." Style="{StaticResource MutedTextStyle}" Margin="0,5,0,0" />
-                                    <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="12" Padding="16" Margin="0,20,0,0">
+                            <StackPanel>
+                                <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                                    <StackPanel>
                                         <Grid>
                                             <StackPanel>
-                                                <TextBlock Text="Текущий снимок" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" />
-                                                <TextBlock Text="{Binding SnapshotSummary}" Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
-                                                <TextBlock Text="{Binding LastSavedLabel}" Style="{StaticResource MutedTextStyle}" Margin="0,3,0,0" />
+                                                <TextBlock Text="Профили раскладок" Style="{StaticResource SectionTitleStyle}" />
+                                                <TextBlock Text="Сохраняйте именованные состояния и применяйте их через preview." Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
                                             </StackPanel>
-                                            <Button Content="Сохранить ещё раз" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding SaveSnapshotCommand}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                            <TextBlock Text="{Binding ProfilesCountLabel}" Style="{StaticResource MutedTextStyle}" HorizontalAlignment="Right" />
                                         </Grid>
-                                    </Border>
-                                </StackPanel>
-                            </Border>
+                                        <Grid Margin="0,18,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox Text="{Binding NewProfileName, UpdateSourceTrigger=PropertyChanged}" MinWidth="260" Padding="12,8" Background="{DynamicResource SurfaceAltBrush}" Foreground="{DynamicResource TextBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" />
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                                <Button Content="Сохранить профиль" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding SaveProfileCommand}" Margin="10,0,8,0" />
+                                                <Button Content="Экспорт" Style="{StaticResource SecondaryButtonStyle}" Click="ExportProfiles_Click" Margin="0,0,8,0" />
+                                                <Button Content="Импорт" Style="{StaticResource SecondaryButtonStyle}" Click="ImportProfiles_Click" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                                <ItemsControl ItemsSource="{Binding Profiles}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel>
+                                                        <TextBlock Text="{Binding Name}" Style="{StaticResource SectionTitleStyle}" />
+                                                        <TextBlock Text="{Binding Summary}" Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
+                                                        <TextBlock Text="{Binding UpdatedLabel}" Style="{StaticResource SmallLabelStyle}" Margin="0,8,0,0" />
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <Button Content="Дублировать" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.DuplicateProfileCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" Margin="0,0,8,0" />
+                                                        <Button Content="Удалить" Style="{StaticResource SecondaryButtonStyle}" Tag="{Binding}" Click="DeleteProfile_Click" Margin="0,0,8,0" />
+                                                        <Button Content="Preview" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.PrepareRestoreCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock Text="Профилей пока нет. Сохраните текущую раскладку выше." Style="{StaticResource MutedTextStyle}" Visibility="{Binding Profiles.Count, Converter={StaticResource BoolVisibility}, ConverterParameter=invert}" />
+                            </StackPanel>
                         </Grid>
 
                         <Grid Visibility="{Binding CurrentPage, Converter={StaticResource PageVisibility}, ConverterParameter=Мониторы}">
@@ -286,15 +353,45 @@
                             </Border>
                         </Grid>
 
+                        <Grid Visibility="{Binding CurrentPage, Converter={StaticResource PageVisibility}, ConverterParameter=История}">
+                            <Border Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="История операций" Style="{StaticResource SectionTitleStyle}" />
+                                    <TextBlock Text="Последние действия хранятся локально и помогают вернуть рабочее состояние." Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
+                                    <ItemsControl ItemsSource="{Binding History}" Margin="0,18,0,0">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Background="{DynamicResource SurfaceAltBrush}" CornerRadius="10" Padding="12" Margin="0,0,0,8">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="130" />
+                                                            <ColumnDefinition Width="130" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Text="{Binding TimestampLabel}" Style="{StaticResource SmallLabelStyle}" />
+                                                        <TextBlock Grid.Column="1" Text="{Binding Operation}" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" />
+                                                        <StackPanel Grid.Column="2">
+                                                            <TextBlock Text="{Binding Summary}" Style="{StaticResource BodyTextStyle}" TextTrimming="CharacterEllipsis" />
+                                                            <TextBlock Text="{Binding DetailLabel}" Style="{StaticResource MutedTextStyle}" Margin="0,3,0,0" />
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <TextBlock Text="История пока пуста" Style="{StaticResource MutedTextStyle}" Visibility="{Binding History.Count, Converter={StaticResource BoolVisibility}, ConverterParameter=invert}" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
                         <Grid Visibility="{Binding CurrentPage, Converter={StaticResource PageVisibility}, ConverterParameter=Правила}">
                             <Border Style="{StaticResource CardStyle}">
                                 <StackPanel>
                                     <TextBlock Text="Правила" Style="{StaticResource SectionTitleStyle}" />
-                                    <TextBlock Text="Автоматизация отключена в версии 0.1.0." Style="{StaticResource MutedTextStyle}" Margin="0,5,0,0" />
+                                    <TextBlock Text="Горячие клавиши работают локально и открывают безопасные действия." Style="{StaticResource MutedTextStyle}" Margin="0,5,0,0" />
                                     <Border Background="{DynamicResource SurfaceAltBrush}" CornerRadius="12" Padding="18" Margin="0,20,0,0">
                                         <StackPanel>
                                             <TextBlock Text="Автоматическое перемещение окон отключено" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" />
-                                            <TextBlock Text="В этой версии нет горячих клавиш, фоновых правил и запуска приложений. Рабочий стол не меняется во время проверки состояния." Style="{StaticResource MutedTextStyle}" Margin="0,6,0,0" />
+                                            <TextBlock Text="{Binding HotkeyHint}" Style="{StaticResource MutedTextStyle}" Margin="0,6,0,0" />
                                         </StackPanel>
                                     </Border>
                                 </StackPanel>
@@ -315,6 +412,16 @@
                                         <TextBlock Text="Данные и диагностика" Style="{StaticResource SectionTitleStyle}" />
                                         <TextBlock Text="WindowPilot хранит последний JSON-снимок в локальном каталоге пользователя." Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
                                         <TextBlock Text="{Binding DataDirectory}" Style="{StaticResource BodyTextStyle}" TextWrapping="Wrap" Margin="0,14,0,0" />
+                                        <Button Content="Открыть папку данных" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Left" Click="OpenDataDirectory_Click" Margin="0,14,0,0" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource CardStyle}" Margin="0,16,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="Безопасность восстановления" Style="{StaticResource SectionTitleStyle}" />
+                                        <CheckBox Content="Всегда показывать preview перед применением" IsChecked="{Binding ConfirmRestore, Mode=TwoWay}" Foreground="{DynamicResource TextBrush}" Margin="0,14,0,0" />
+                                        <CheckBox Content="Подтверждать восстановление десяти и более окон" IsChecked="{Binding ConfirmLargeRestore, Mode=TwoWay}" Foreground="{DynamicResource TextBrush}" Margin="0,10,0,0" />
+                                        <CheckBox Content="Включить горячие клавиши" IsChecked="{Binding EnableHotkeys, Mode=TwoWay}" Foreground="{DynamicResource TextBrush}" Margin="0,10,0,0" />
+                                        <TextBlock Text="{Binding HotkeyHint}" Style="{StaticResource MutedTextStyle}" Margin="0,10,0,0" />
                                     </StackPanel>
                                 </Border>
                             </StackPanel>
@@ -340,3 +447,5 @@
         </Grid>
     </Grid>
 </Window>
+
+

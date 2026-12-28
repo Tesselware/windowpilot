@@ -2,12 +2,13 @@
 
 ## Границы MVP
 
-MVP работает локально в пользовательском контексте Windows и выполняет два действия:
+Release 0.2.0 работает локально в пользовательском контексте Windows и выполняет действия с явным пользовательским подтверждением.
 
 - читает список мониторов и видимых окон
-- сохраняет выбранный снимок в `%LocalAppData%\Tesselware\WindowPilot`
+- сохраняет профили, историю и backup в `%LocalAppData%\Tesselware\WindowPilot`
+- показывает preview и перемещает уже открытые окна только после команды Apply
 
-Перемещение окон, запуск процессов, закрытие окон, глобальные горячие клавиши и синхронизация через сеть отключены.
+Новые процессы не запускаются, DPI и конфигурация дисплеев не изменяются.
 
 ## Активы
 
@@ -78,7 +79,7 @@ MVP работает локально в пользовательском кон
 
 Меры MVP:
 
-- восстановление и `SetWindowPos` отсутствуют в коде MVP
+- восстановление доступно только после preview и явной команды Apply
 - UI явно показывает режим только чтения
 - нет запуска приложений, изменения DPI и изменения конфигурации дисплеев
 
@@ -134,7 +135,7 @@ MVP работает локально в пользовательском кон
 
 ## Проверки перед добавлением восстановления
 
-Перед реализацией `SetWindowPos` и автоматических правил требуется:
+Перед добавлением фоновых правил и запуска приложений требуется:
 
 1. ввести preview diff между текущим и целевым состоянием
 2. добавить подтверждение для массового восстановления
@@ -142,3 +143,15 @@ MVP работает локально в пользовательском кон
 4. сохранять backup текущего состояния
 5. добавить отмену между окнами и повтор только пропущенных
 6. покрыть политики тестами на отключённый монитор и изменённый DPI
+
+## Release 0.2.0 additions
+
+The write path has an explicit preview, local backup and undo step. Restore uses `SetWindowPos` with `SWP_NOZORDER`, clamps geometry to a monitor work area and does not launch applications.
+
+Profiles, history and backups remain in the current user's local app data directory. The history contains operation type and counts, while the backup contains window titles, process identity and geometry already read by the product.
+
+Global hotkeys are registered only when enabled in settings. A registration failure is surfaced in the app and does not stop the rest of the UI.
+
+
+
+

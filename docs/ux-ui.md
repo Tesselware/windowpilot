@@ -291,3 +291,13 @@ Status.NoMatchingMonitor
 - Основной язык интерфейса русский, локализация строится через ключи.
 - Текущий MVP работает в одном процессе и не запускает приложения автоматически.
 - Mica используется на уровне shell, а читаемый контент лежит на непрозрачных поверхностях.
+
+## Release 0.2.0 interaction additions
+
+The profile page accepts a profile name and lists saved profiles. Each profile opens a restore preview with match counts, skipped windows and explicit Apply or Cancel actions. Applying a profile exposes Undo while the pre-restore backup remains available.
+
+The history page shows the last 100 local operations. Settings include preview confirmation, large restore confirmation and hotkey enablement. The rules page now documents the two global hotkeys and their read-only fallback when registration fails.
+
+## Profile maintenance
+
+The profile page supports duplicate, delete with confirmation, JSON import and JSON export. The settings page exposes the local data folder for support workflows. Empty profile state points directly to the save action.

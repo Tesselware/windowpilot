@@ -8,7 +8,7 @@
 .\scripts\package.ps1 -Configuration Release -Runtime win-x64 -SelfContained
 ```
 
-Архив появится в `release\WindowPilot-0.1.0-win-x64-portable.zip`. Распакуйте его в каталог пользователя и запустите `WindowPilot.exe`.
+Архив появится в `release\WindowPilot-0.2.0-win-x64-portable.zip`. Распакуйте его в каталог пользователя и запустите `WindowPilot.exe`.
 
 Self-contained вариант содержит .NET runtime и не требует отдельной установки .NET. Для меньшего архива можно опустить `-SelfContained`, но тогда на компьютере должен быть установлен .NET 8 Desktop Runtime.
 
@@ -37,3 +37,4 @@ Self-contained вариант содержит .NET runtime и не требуе
 - MSI не создаётся, используется Inno Setup script
 - подпись установщика и executable не добавлена
 - установка проверена только на Windows x64
+
