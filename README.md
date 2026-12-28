@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Tesselware/.github/main/assets/tesselware-mark.svg" width="72" alt="Tesselware" />
+</p>
 # WindowPilot
 [Product page](https://tesselware.github.io/site/apps/windowpilot/) · [Latest release](https://github.com/Tesselware/windowpilot/releases/latest) · [Actions](https://github.com/Tesselware/windowpilot/actions)
 
